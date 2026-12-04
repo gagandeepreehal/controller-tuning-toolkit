@@ -1,0 +1,18 @@
+{
+  "patterns": [
+    {
+      "trajectory_pattern": "cubic",
+      "mode": "velocity",
+      "time": 9,
+      "initial_velocity": 0,
+      "cubic_vars": [0, 0, -0.30864, 0]
+    },
+    {
+      "trajectory_pattern": "cubic",
+      "mode": "velocity",
+      "time": 1,
+      "initial_velocity": 0,
+      "cubic_vars": [0, 0, 0, 2.7777]
+    }
+  ]
+}

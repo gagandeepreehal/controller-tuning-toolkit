@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package controller_bench;
+
+import "google/protobuf/timestamp.proto";
+
+message Trajectory {
+  enum Command {
+    STOP = 0;
+    FORWARD = 1;
+    BACKWARD = 2;
+    LEFT = 3;
+    RIGHT = 4;
+  }
+
+  message Point {
+    double x_m = 1;
+    double y_m = 2;
+    double speed_mps = 3;
+  }
+
+  google.protobuf.Timestamp timestamp = 1;
+  int64 frame_id = 2;
+  bool is_valid = 3;
+  // Keep the source trajectory tags for fields used by the tuning tools.
+  reserved 4, 5, 8;
+  repeated Point points = 6;
+  Command command = 7;
+}
+
+message Pose {
+  message Position {
+    double east_m = 1;
+    double north_m = 2;
+  }
+
+  message Orientation {
+    double roll_rad = 1;
+    double pitch_rad = 2;
+    double yaw_rad = 3;
+  }
+
+  // Match the captured pose fields consumed by the original replay script.
+  google.protobuf.Timestamp timestamp = 3;
+  Position enu = 8;
+  Orientation orientation = 12;
+}
+
+message ControllerOutput {
+  google.protobuf.Timestamp timestamp = 1;
+  int64 frame_id = 2;
+  double target_mps = 3;
+  double measured_mps = 4;
+  double requested_mps2 = 5;
+  double steering_rad = 6;
+}

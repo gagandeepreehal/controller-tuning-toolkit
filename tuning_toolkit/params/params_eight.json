@@ -1,0 +1,13 @@
+{
+  "patterns": [
+    {
+      "trajectory_pattern": "eight",
+      "mode": "path",
+      "time": 60,
+      "amplitude_x": 6.0,
+      "amplitude_y": 6.0,
+      "full_wave": true,
+      "initial_velocity": 1.2
+    }
+  ]
+}

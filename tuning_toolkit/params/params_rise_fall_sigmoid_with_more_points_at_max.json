@@ -1,0 +1,28 @@
+{
+  "patterns": [
+    {
+      "trajectory_pattern": "sigmoid",
+      "mode": "velocity",
+      "time": 12,
+      "initial_velocity": 0,
+      "amplitude": 0.6944,
+      "full_wave": true
+    },
+    {
+      "trajectory_pattern": "cubic",
+      "mode": "velocity",
+      "time": 5,
+      "initial_velocity": 0,
+      "cubic_vars": [0,0,0,1.3888]
+    },
+    {
+      "trajectory_pattern": "sigmoid",
+      "mode": "velocity",
+      "time": 12,
+      "initial_velocity": 0,
+      "amplitude": 0.6944,
+      "negative_pattern": true,
+      "full_wave": true
+    }
+  ]
+}

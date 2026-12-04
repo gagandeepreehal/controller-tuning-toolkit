@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "controller-tuning-toolkit"
+version = "0.1.0"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[project.scripts]
+controller-tuning-toolkit = "controller_tuning.__main__:main"
+controller-tuning-harness = "controller_tuning.__main__:main"
+controller-trajectory = "tuning_toolkit.emulate_trajectory:main"
+controller-record = "tuning_toolkit.record_output:main"
+controller-convert-ecal = "tuning_toolkit.ecal_hdf5_2_mcap:main"
+controller-visualize = "tuning_toolkit.visualizer:main"
+controller-simulate = "tuning_toolkit.controller_demo:main"
+controller-track = "tuning_toolkit.track_path:main"
+
+[project.optional-dependencies]
+ecal = ["eclipse-ecal>=6.1,<6.2"]
+trajectory = [
+    "matplotlib>=3.7",
+    "mcap>=1.2",
+    "mcap-protobuf-support>=0.5",
+    "numpy>=1.24",
+    "protobuf>=5.29,<8",
+    "pyquaternion>=0.9.9",
+    "scipy>=1.10",
+]
+
+[tool.setuptools.package-data]
+tuning_toolkit = ["params/*.json"]
+
+[tool.setuptools.packages.find]
+include = ["controller_tuning*", "tuning_toolkit*"]

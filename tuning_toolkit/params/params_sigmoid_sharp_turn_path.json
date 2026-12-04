@@ -1,0 +1,24 @@
+{
+    "patterns": [
+      {
+        "trajectory_pattern": "sigmoid",
+        "mode": "smooth_path",
+        "time": 8,
+        "amplitude": 10,
+        "full_wave": true
+      },
+      {
+        "trajectory_pattern": "cubic",
+        "mode": "smooth_path",
+        "time": 3
+      },
+      {
+        "trajectory_pattern": "sigmoid",
+        "mode": "smooth_path",
+        "time": 8,
+        "amplitude": 10,
+        "negative_pattern": true,
+        "full_wave": true
+      }
+    ]
+  }

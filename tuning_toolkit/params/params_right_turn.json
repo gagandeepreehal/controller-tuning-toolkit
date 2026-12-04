@@ -1,0 +1,12 @@
+{
+  "patterns": [
+    {
+      "trajectory_pattern": "circular",
+      "mode": "smooth_path",
+      "time": 14,
+      "angle_deg_start": 180,
+      "angle_deg_end": 90,
+      "amplitude": 8
+    }
+  ]
+}

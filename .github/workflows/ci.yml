@@ -1,0 +1,37 @@
+name: Controller toolkit
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    env:
+      MPLBACKEND: Agg
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build and test the native PID
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+      - name: Install the toolkit and run offline tests
+        run: |
+          python -m pip install '.[trajectory,ecal]'
+          python tests/smoke.py
+          python -m unittest discover -s tests -p 'test_*.py'
+      - name: Exercise the eCAL trajectory and recorder
+        run: |
+          python tests/ecal_roundtrip.py "$PWD/build/controller"
+          python tests/ecal_roundtrip.py "$PWD/build/controller" "$PWD/build/controller-pursuit"
+          python tests/ecal_json_roundtrip.py
+          python tests/ecal_hdf5_conversion.py
+          python tests/path_tracking.py "$PWD/build/controller" "$PWD/build/controller-pursuit"
